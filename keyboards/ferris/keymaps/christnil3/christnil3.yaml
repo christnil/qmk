@@ -52,7 +52,7 @@ layers:
     - {t: LCTL, h: sticky}
     - {t: LALT, h: sticky}
     - {t: LGUI, h: sticky}
-    - CAPS
+    - CW TOGG
     - Ctl+B
     - HOME
     - PGDN
@@ -69,9 +69,9 @@ layers:
     - UP
     - RGHT
   - - TAB
-    - {t: ▽, type: trans}
-    - {t: ▽, type: trans}
-    - {t: ▽, type: trans}
+    - AltGr+W
+    - AltGr+A
+    - AltGr+O
     - {t: ▽, type: trans}
     - {t: ▽, type: trans}
     - MPRV
