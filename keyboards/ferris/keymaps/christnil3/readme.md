@@ -68,7 +68,10 @@ Space and Enter are on the outer thumbs; Tab and Backspace are on the inner thum
 - **Corner Escape:** hold Backspace and tap Q for Escape. Hold Enter and tap Z for an exclamation mark.
 - **Numpad-style numbers:** digits are grouped on the right hand in a numpad-like cluster, while the left hand holds operators and common paired symbols.
 - **Single symbol layer:** both left and right symbol families are available on one layer, avoiding left/right symbol-layer mode switching.
-- **Always-accessible actions:** a dedicated thumb-held layer exposes one-shot `Shift/Ctrl/Alt/Cmd`, plus `Meh`, `Hyper`, `Caps`, and media keys.
+- **Always-accessible actions:** a dedicated thumb-held layer exposes one-shot `Shift/Ctrl/Alt/Cmd`, plus `Meh`, `Hyper`, Caps Word, and media keys.
+- **Thumb Shift:** tap both inner thumbs (Tab + Backspace) together for one-shot Shift.
+- **Swedish letters:** hold Space and tap X/C/D for å/ä/ö. They send AltGr+W/A/O, so the computer must use the `eu` (EurKEY) layout.
+- **Caps Word:** hold Space and tap B. It capitalizes until the word ends and turns `-` into `_`.
 - **Hard-access function/media layer:** holding both WM and Numbers together activates function/media (tri-layer), so `F` keys exist but stay out of the way. Hold both and tap V for the bootloader.
 
 ## Notes for iteration

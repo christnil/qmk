@@ -53,6 +53,11 @@ enum layers { COLEMAK_DH_LAYER, WM_LAYER, NUMBERS_LAYER, SYMBOLS_LAYER, ALWAYS_A
 // tab group
 #define WM_GRP MEH(KC_G)
 
+// Swedish letters: AltGr combos on the "eu" (EurKEY) layout set in Hyprland.
+#define SE_ARNG RALT(KC_W)
+#define SE_ADIA RALT(KC_A)
+#define SE_ODIA RALT(KC_O)
+
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [COLEMAK_DH_LAYER] = LAYOUT_split_3x5_2(
@@ -86,11 +91,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   ),
 
   // Hold Space: one-shot mods + navigation. Home/PgDn/PgUp/End (from the old NAV layer)
-  // sit above the arrows.
+  // sit above the arrows. X/C/D type å/ä/ö, B toggles Caps Word.
   [ALWAYS_ACCESSIBLE_LAYER] = LAYOUT_split_3x5_2(
-    OSM(MOD_LSFT), OSM(MOD_LCTL), OSM(MOD_LALT), OSM(MOD_LGUI), KC_CAPS, LCTL(KC_B), KC_HOME, KC_PGDN, KC_PGUP, KC_END,
+    OSM(MOD_LSFT), OSM(MOD_LCTL), OSM(MOD_LALT), OSM(MOD_LGUI), CW_TOGG, LCTL(KC_B), KC_HOME, KC_PGDN, KC_PGUP, KC_END,
     OSM(MOD_MEH),  OSM(MOD_HYPR), KC_ESC,        KC_ENT,        KC_BSPC, LCTL(KC_A), KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT,
-    KC_TAB,        KC_TRNS,       KC_TRNS,       KC_TRNS,       KC_TRNS, KC_TRNS, KC_MPRV, KC_MPLY, KC_MNXT, KC_DEL,
+    KC_TAB,        SE_ARNG,       SE_ADIA,       SE_ODIA,       KC_TRNS, KC_TRNS, KC_MPRV, KC_MPLY, KC_MNXT, KC_DEL,
     KC_TRNS,       KC_TRNS,       KC_TRNS,       KC_TRNS
   ),
 
@@ -107,3 +112,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 layer_state_t layer_state_set_user(layer_state_t state) {
     return update_tri_layer_state(state, WM_LAYER, NUMBERS_LAYER, FUNCTION_MEDIA_LAYER);
 }
+
+// Both inner thumbs (Tab + Bksp) together = one-shot Shift.
+const uint16_t PROGMEM shift_combo[] = {LT(WM_LAYER, KC_TAB), LT(SYMBOLS_LAYER, KC_BSPC), COMBO_END};
+
+combo_t key_combos[] = {
+    COMBO(shift_combo, OSM(MOD_LSFT)),
+};
